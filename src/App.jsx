@@ -3,6 +3,7 @@ import About from "./assets/pages/about";
 import Products from "./assets/pages/products";
 import NotFound from "./assets/pages/notFound";
 import Navbar from "./assets/components/navbar";
+import MainLayout from "./assets/layouts/mainLayout";
 import { Route, Routes } from "react-router";
 
 function App() {
@@ -10,13 +11,13 @@ function App() {
         <>
             <h1>React router store</h1>
 
-            <Navbar />
-
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="*" element={<NotFound />} />
+                <Route  element={<MainLayout />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/products" element={<Products />} />
+                    <Route path="*" element={<NotFound />} />
+                </Route>
             </Routes>
 
         </>
