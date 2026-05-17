@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
 function Products() {
 
     const URL_API = "https://fakestoreapi.com/products"
@@ -23,7 +24,11 @@ function Products() {
             {products.map((product) => (
                 <div key={product.id}>
                     <img src={product.image} alt={product.title} width="100" />
-                    <h3>{product.title}</h3>
+                    <h3>
+                        <Link to={`/products/${product.id}`}>
+                            {product.title}
+                        </Link>
+                    </h3>
                     <p>{product.category}</p>
                     <p>{product.price} €</p>
                 </div>
